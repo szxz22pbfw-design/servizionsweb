@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free tool: Use-Environment Blueprint | Servizions</title>
+<meta name="description" content="Blueprint the environment your medical product will be used in, across eight areas. Free readiness score, human-centred design check and action plan.">
+<link rel="canonical" href="https://servizions.com/free-tool.html">
+<meta property="og:title" content="Free tool: Use-Environment Blueprint | Servizions">
+<meta property="og:description" content="Blueprint the environment your medical product will be used in, across eight areas. Free readiness score, human-centred design check and action plan.">
+<meta property="og:url" content="https://servizions.com/free-tool.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://servizions.com/assets/servizions-share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/free-tool.css">
+</head>
+<body data-page="free-tool">
+<header id="hd" class="solid"><a class="logo" href="index.html" aria-label="Servizions, home">Servizions</a><a class="talk" href="contact.html">Book a call</a><button id="mb" type="button" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<nav id="menu" aria-label="Main" hidden><ul><li><a href="projects.html"><span aria-hidden="true">01</span>Projects</a></li><li><a href="services.html"><span aria-hidden="true">02</span>Services</a></li><li><a href="about.html"><span aria-hidden="true">03</span>About</a></li><li><a href="news.html"><span aria-hidden="true">04</span>News</a></li><li><a href="contact.html"><span aria-hidden="true">05</span>Contact</a></li></ul><div class="side"><p>Thinking about what is coming?<br>Write to us.</p><a class="ml" href="mailto:info@servizions.com">info@servizions.com</a><a href="https://www.linkedin.com/company/servizions">LinkedIn</a><a href="free-tool.html">Free tool</a></div></nav>
+<main id="top">
+<div class="page"><section class="band"><h1 class="arth">Find what will break in the real ward, before your pilot does.</h1><p class="dek">A free tool for MedTech, medical robotics, rehabilitation robotics and digital health. Blueprint the environment your product will be used in, across eight areas, and get a readiness score, a human-centred design check and an action plan.</p><p class="meta tool-note">Free to use, no sign-up. Your entries stay in this browser. Enter your email only when you want to see your blueprint.</p></section>
+<section class="band tool"><div id="uem">
+<div class="app">
+
+  <div class="top">
+    <div class="brand"><b>Use-Environment Blueprint</b> <span>· free tool</span></div>
+    <div class="tools">
+      <span class="saved" id="saved" aria-live="polite"></span>
+      <button class="tbtn" type="button" id="exampleBtn">Load example</button>
+      <button class="tbtn" type="button" id="printBtn">Print / PDF</button>
+      <button class="tbtn" type="button" id="downloadBtn">Download</button>
+      <button class="tbtn" type="button" id="clearBtn">Clear</button>
+      <button class="tbtn fs" type="button" id="fsBtn" aria-pressed="false">⤢ Full screen</button>
+    </div>
+  </div>
+
+  <nav class="stepper" id="stepper" aria-label="Steps"></nav>
+
+  <div class="stage">
+    <button class="arrow" type="button" id="prevArrow" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+
+    <div class="card" id="card">
+
+      <section class="step" data-key="start" data-title="Start" data-print="no">
+        <div class="kick">Step 1 · Start</div>
+        <h2>Blueprint the real environment your product will live in</h2>
+        <p class="q">Most MedTech, robotics and digital health products that struggle in practice don't fail technically — they fail because the people, needs, places, routines and organisation around them were different from what the team assumed. Work through eight areas, rate each one, then get your blueprint.</p>
+        <div class="fgroup"><span class="label">What are you building? <span class="req">*</span></span>
+          <div class="ptypes" role="radiogroup" aria-label="Product type">
+            <label><input type="radio" name="ptype" value="med"><span><b>MedTech device</b><small>Bedside, diagnostic, monitoring or therapeutic devices</small></span></label>
+            <label><input type="radio" name="ptype" value="rob"><span><b>Medical robotics</b><small>Surgical, hospital logistics or service robots</small></span></label>
+            <label><input type="radio" name="ptype" value="rehab"><span><b>Rehabilitation robotics</b><small>Gait, upper-limb, exoskeleton or assistive robots</small></span></label>
+            <label><input type="radio" name="ptype" value="dig"><span><b>Digital health</b><small>Software, apps, remote monitoring or AI tools</small></span></label>
+          </div>
+        </div>
+        <div class="meta">
+          <label><span class="label">Product <span class="req">*</span></span><input id="product" type="text" autocomplete="off" placeholder="e.g. gait-training robot"></label>
+          <label><span class="label">Setting <span class="req">*</span></span><input id="setting" type="text" autocomplete="off" placeholder="e.g. neuro-rehab ward"></label>
+          <label><span class="label">Development stage</span><select id="stage"><option value="">Choose…</option><option>Concept</option><option>Prototype</option><option>Preparing a pilot</option><option>In a pilot</option><option>Scaling to more sites</option></select></label>
+          <label><span class="label">Mapped by</span><input id="mappedby" type="text" autocomplete="off"></label>
+          <label><span class="label">Design iterations tested with users</span><select id="iter"><option value="">Choose…</option><option value="0">None yet</option><option value="1">One</option><option value="2">Two or more</option></select></label>
+        </div>
+        <div class="fgroup"><span class="label">Who is in the team mapping this?</span>
+          <div class="team">
+            <label><input type="checkbox" id="team-design"> Design</label>
+            <label><input type="checkbox" id="team-eng"> Engineering</label>
+            <label><input type="checkbox" id="team-clin"> Clinical</label>
+            <label><input type="checkbox" id="team-users"> Patients or end users</label>
+            <label><input type="checkbox" id="team-ops"> Operations or IT</label>
+            <label><input type="checkbox" id="team-biz"> Business</label>
+          </div>
+        </div>
+        <div class="how">
+          <div><b>Go and look</b>Spend at least one shift on site. Observe before you ask.</div>
+          <div><b>Rate honestly</b>Say how you know: observed, told, or assumed.</div>
+          <div><b>Involve the forgotten</b>Night staff, cleaners, porters, technicians, relatives.</div>
+        </div>
+        <div class="basis"><b>Human-centred and research-based.</b> The blueprint follows the six principles of human-centred design (ISO 9241-210), the work-system model used in patient-safety research (SEIPS: people, tasks, technology, environment, organisation) and the NASSS framework, which explains why health technologies are not adopted, abandoned or fail to scale. Sources are listed with your results.</div>
+        <p class="hint">Want to see how it works first? Use <b>Load example</b> at the top. Your entries save in this browser.</p>
+      </section>
+
+      <div id="areaSteps"></div>
+
+      <section class="step" data-key="risks" data-title="Top 5 risks">
+        <div class="kick"><span id="riskNum">Step 9</span> · Prioritise</div>
+        <h2>Your top 5 risks and what to test next</h2>
+        <p class="q">Pick the five risks from your blueprint that matter most. Rate the impact and name one concrete test for each — before the pilot.</p>
+        <div class="risk-head"><span>#</span><span>Risk</span><span>Impact</span><span>Test next</span></div>
+        <div id="risks"></div>
+        <div class="assume"><label for="assumptions">Assumptions to check on site</label><textarea id="assumptions" placeholder="What are you assuming about the site that you haven't seen yet?"></textarea></div>
+      </section>
+
+      <section class="step" data-key="check" data-title="Checklist">
+        <div class="kick"><span id="chkNum">Step 10</span> · Site visit</div>
+        <h2>Site visit checklist</h2>
+        <p class="q">All <span id="chkCount">32</span> field checks in one place. Tick what you have done — it counts as field evidence in your blueprint.</p>
+        <div class="cgrid" id="checklist"></div>
+      </section>
+
+      <section class="step" data-key="results" data-title="Results">
+        <div class="kick"><span id="resNum">Step 11</span> · Results</div>
+        <h2>Your blueprint</h2>
+        <p class="q">An automatic reading of your answers: how well you know the environment, how human-centred your process is, how complex the environment is, and what to do next.</p>
+        <div class="a-lockwrap">
+          <div class="a-body">
+            <div class="r-head">
+              <div class="label">Use-Environment Blueprint</div>
+              <h3 class="r-title" id="rTitle">Your product</h3>
+              <div class="r-meta" id="rMeta"></div>
+            </div>
+
+            <div class="info" id="infoWrap">
+              <div id="infoSvg" role="img" aria-label="Infographic of your blueprint"></div>
+              <div class="info-bar"><button class="tbtn" type="button" id="infoPng">Download infographic (PNG)</button></div>
+            </div>
+
+            <h4 class="r-h">Details</h4>
+            <div class="r-top">
+              <div class="score">
+                <div class="label">Blueprint readiness</div>
+                <div class="num"><span id="aScore">0</span><small> / 100</small></div>
+                <div class="lvl" id="aLevel">Not started</div>
+                <div class="subs" id="aSubs"></div>
+              </div>
+              <div class="cx">
+                <div class="label">Environment complexity</div>
+                <div class="big" id="cxLevel">–</div>
+                <div class="quad" id="quad" aria-label="Your position">
+                  <div data-q="tl">Ready to test</div><div data-q="tr">Test step by step</div>
+                  <div data-q="bl">Do more fieldwork</div><div data-q="br">Research before you pilot</div>
+                  <span class="dot" id="qDot" aria-hidden="true"></span>
+                </div>
+                <div class="qax"><span>Lower complexity</span><span>Higher complexity</span></div>
+              </div>
+              <div class="summary"><div class="label" style="margin-bottom:8px">Summary</div><div id="aSummary">Start filling in the blueprint — your summary appears here.</div></div>
+            </div>
+
+            <h4 class="r-h">Complexity profile</h4>
+            <div class="prof" id="rProfile"></div>
+
+            <h4 class="r-h">Human-centred design check</h4>
+            <div class="hcd"><div class="hcd-score" id="hcdScore"></div><div id="rHcd"></div></div>
+
+            <h4 class="r-h">Your eight areas in detail</h4>
+            <div class="ads" id="rAreas"></div>
+
+            <div class="r-two">
+              <div class="panel"><h3>Top risks and tests</h3><div id="rRisks"></div></div>
+              <div class="panel"><h3>Blind spots and uncertainty</h3><div id="rBlind"></div></div>
+            </div>
+
+            <h4 class="r-h">Your action plan</h4>
+            <div class="r-plan" id="rPlan"></div>
+
+            <div class="r-cta">
+              <div><b>Want a second pair of eyes on this blueprint?</b> Servizions turns real clinical environments into clear product decisions — through embedded fieldwork and environment blueprinting.</div>
+              <a href="contact.html">Let’s talk</a>
+            </div>
+
+            <div class="method">
+              <b>How this blueprint works.</b> The process follows the six principles of human-centred design in ISO 9241-210 [8]. The eight areas follow the SEIPS work-system model (people, tasks, tools and technology, physical environment, organisation) [1, 2]. Complexity is rated per area as simple, complicated or complex, following the NASSS framework and its complexity-assessment tools [3, 4]; NASSS proposes that the more domains are complex, the lower the chance of sustained adoption. The adoption questions reflect widely used technology-acceptance factors — usefulness, effort, social influence and supporting conditions [5] — and the field checks draw on reviews of robots in nursing care and hospitals [6, 7]. The scoring itself is a Servizions heuristic: a prompt for discussion, not an expert judgement.
+              <ol>
+                <li>Holden RJ, Carayon P, Gurses AP, et al. SEIPS 2.0: a human factors framework for studying and improving the work of healthcare professionals and patients. <i>Ergonomics</i>. 2013;56(11):1669–1686. <a href="https://psnet.ahrq.gov/issue/seips-20-human-factors-framework-studying-and-improving-work-healthcare-professionals-and" target="_blank" rel="noopener">Link</a></li>
+                <li>Carayon P, Wetterneck TB, Rivera-Rodriguez AJ, et al. Human factors systems approach to healthcare quality and patient safety. <i>Applied Ergonomics</i>. 2014;45(1):14–25. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3795965" target="_blank" rel="noopener">Link</a></li>
+                <li>Greenhalgh T, Wherton J, Papoutsi C, et al. Beyond adoption: a new framework for theorizing and evaluating nonadoption, abandonment, and challenges to the scale-up, spread, and sustainability of health and care technologies. <i>J Med Internet Res</i>. 2017;19(11):e367. <a href="https://www.jmir.org/2017/11/e367" target="_blank" rel="noopener">Link</a></li>
+                <li>Greenhalgh T, Maylor H, Shaw S, et al. The NASSS-CAT tools for understanding, guiding, monitoring, and researching technology implementation projects in health and social care. <i>JMIR Res Protoc</i>. 2020;9(5):e16861. <a href="https://doaj.org/article/940b89ed62b74f16b58fe30ba22b164f" target="_blank" rel="noopener">Link</a></li>
+                <li>Venkatesh V, Morris MG, Davis GB, Davis FD. User acceptance of information technology: toward a unified view. <i>MIS Quarterly</i>. 2003;27(3):425–478. <a href="https://open.ncl.ac.uk/theories/2/unified-theory-of-acceptance-and-use-of-technology" target="_blank" rel="noopener">Link</a></li>
+                <li>Servaty R, Kersten A, Brukamp K, et al. Implementation of robotic devices in nursing care. Barriers and facilitators: an integrative review. <i>BMJ Open</i>. 2020;10:e038650. <a href="https://bmjopen.bmj.com/content/10/9/e038650" target="_blank" rel="noopener">Link</a></li>
+                <li>Rasmussen MK, Schneider-Kamp A, Hyrup T, Godono A. New colleague or gimmick hurdle? A user-centric scoping review of the barriers and facilitators of robots in hospitals. <i>PLOS Digital Health</i>. 2024;3(11):e0000660. <a href="https://doaj.org/article/196b6ae070f0425a83816f2088363ca9" target="_blank" rel="noopener">Link</a></li>
+                <li>ISO 9241-210:2019. Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems. Principles summarised in: Travis D. ISO 13407 is dead. Long live ISO 9241-210! Userfocus. <a href="https://userfocus.co.uk/articles/iso-13407-is-dead.html" target="_blank" rel="noopener">Link</a></li>
+              </ol>
+            </div>
+          </div>
+          <div class="a-lock" id="aLock">
+            <form id="lockForm" action="https://formspree.io/f/mjgakblb" method="POST">
+              <h3>Get your blueprint</h3>
+              <p>Your results are ready. Enter your email to unlock:</p>
+              <ul>
+                <li>Blueprint readiness score with breakdown</li>
+                <li>Environment complexity and your position</li>
+                <li>Infographic of your blueprint (PNG download)</li>
+                <li>Detailed analysis of all eight areas: findings, what they mean and next steps</li>
+                <li>Complexity profile across eight areas</li>
+                <li>Human-centred design check against six principles</li>
+                <li>Top risks, blind spots and a three-stage action plan</li>
+                <li>Print and download</li>
+              </ul>
+              <input type="hidden" name="_subject" value="Free tool: Use-Environment Blueprint results">
+              <input type="hidden" name="source" value="use-environment-blueprint / results">
+              <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="row">
+                <label class="f">First name *<input type="text" name="first-name" required autocomplete="given-name"></label>
+                <label class="f">Last name *<input type="text" name="last-name" required autocomplete="family-name"></label>
+              </div>
+              <label class="f">Business email *<input type="email" id="l-email" name="email" required autocomplete="email"></label>
+              <div class="row">
+                <label class="f">Organisation<input type="text" name="organisation" autocomplete="organization"></label>
+                <label class="f">Product type<select name="product-type" id="l-ptype"><option value="med">MedTech device</option><option value="rob">Medical robotics</option><option value="rehab">Rehabilitation robotics</option><option value="dig">Digital health</option><option value="other">Other</option></select></label>
+              </div>
+              <label class="consent"><input type="checkbox" required><span>I agree to the <a href="privacy-policy.html" target="_blank">Privacy Policy</a> and consent to Servizions processing my details to provide this tool and to follow up on it. Your blueprint entries are not sent. *</span></label>
+              <button class="nbtn primary" type="submit" id="lockBtn">Show my blueprint</button>
+              <p class="err" id="lockErr" role="alert">Something went wrong. Please try again, or email info@servizions.com.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <div class="vmsg" id="vmsg" role="alert" aria-live="assertive"></div>
+      <div class="wnav">
+        <button class="nbtn" type="button" id="prevBtn">← Back</button>
+        <span class="pos" id="pos"></span>
+        <button class="nbtn primary" type="button" id="nextBtn">Next →</button>
+      </div>
+    </div>
+
+    <button class="arrow" type="button" id="nextArrow" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+
+  <div class="wfoot">
+    <span>A design research tool. It supports, but does not replace, professional advice for your specific product. Your blueprint entries stay in your browser.</span>
+    <span>© Servizions · servizions.com</span>
+  </div>
+</div>
+
+    </div></section></div>
+<section class="band" id="talk"><div class="row"><p class="lab">Contact</p><div><h2>Let’s innovate together</h2><p class="inv">Let’s talk about your company, your products, your goals and what you want to build next.</p>
+<form id="f" action="https://formspree.io/f/mjgakblb" method="POST"><input type="hidden" name="_subject" value="Website: 15-minute call"><input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="n">I’m</label> <input id="n" name="name" required autocomplete="name" placeholder="your name"> <label for="co">from</label> <input id="co" name="organisation" required autocomplete="organization" placeholder="your company"><i>.</i> <label for="w">We’re building</label> <input class="w" id="w" name="building" required placeholder="a few words on it"><i>.</i> <label for="e">Write to me at</label> <input class="w" id="e" name="email" type="email" required autocomplete="email" placeholder="your work email"><i>.</i>
+<fieldset><legend>What are you interested in? (optional)</legend><div><label><input type="radio" name="interest" id="nd0" value="Intelligence Blueprint"><span>Intelligence Blueprint</span></label><label><input type="radio" name="interest" id="nd1" value="Product System Map"><span>Product System Map</span></label><label><input type="radio" name="interest" id="nd2" value="Future Scenarios"><span>Future Scenarios</span></label><label><input type="radio" name="interest" id="nd3" value="Workshop"><span>Workshop</span></label><label><input type="radio" name="interest" id="nd4" value="Not sure yet"><span>Not sure yet</span></label></div></fieldset>
+<label class="ok"><input type="checkbox" required><span>I agree to the <a href="privacy-policy.html">Privacy policy</a> and to my details being used to answer this message.</span></label>
+<div class="go"><button class="btn">Send message</button><span>Or write directly to <a href="mailto:info@servizions.com">info@servizions.com</a></span></div><p id="fail" role="alert" hidden>The message could not be sent. Please write to info@servizions.com.</p></form>
+<p id="done" hidden tabindex="-1">Thank you. Your message has arrived, and we will reply by email.</p></div></div></section>
+</main>
+<footer><p class="slog">Your product meets <span style="white-space:nowrap;margin:0">human-centred</span> design.</p><div><span>© 2026 Servizions, service-innovation studio</span><a href="free-tool.html">Free tool</a><a href="https://www.linkedin.com/company/servizions">LinkedIn</a><a href="legal-notice.html">Legal notice</a><a href="privacy-policy.html">Privacy policy</a></div></footer>
+<script src="assets/site.js"></script>
+<script src="assets/free-tool.js"></script>
+</body>
+</html>
