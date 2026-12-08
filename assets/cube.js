@@ -121,7 +121,7 @@ const nodes=[['Patient',-.66,.10],['Clinicians',.66,.10],['Environment',-.78,-.2
 
 /* ---------- future scenarios: a cone of possible paths ---------- */
 const fut=new THREE.Group();scene.add(fut);
-const coneM=new THREE.LineBasicMaterial({color:0x8d86e8,transparent:true}),cone=new THREE.Group();fut.add(cone);
+const coneM=new THREE.LineBasicMaterial({color:0x8d86e8,transparent:true}),ringM=coneM.clone(),cone=new THREE.Group();fut.add(cone);
 const paths=[['Scenario A',.62,0x8a5cff],['Scenario B',.02,0xffffff],['Scenario C',-.62,0xb79bff]].map(([n,k,c],i)=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:c})),end=ball(.07,c),halo=new THREE.Mesh(new THREE.RingGeometry(.13,.137,56),new THREE.MeshBasicMaterial({color:c,transparent:true})),pulse=ball(.052,0xffffff);fut.add(m,end,halo,pulse);return{k,m,end,halo,pulse,s:tag(n),i}});
 const today=tag('Today'),futC=document.querySelector('#future .c');
 let FP={},FS=.4;
@@ -129,7 +129,7 @@ function buildFuture(){
   const a=tall?V(0,-vh*.05,0):V(-vw*.215,.02,0),b=tall?V(0,vh*(W>600?.175:.225),-.4):V(vw*.335,-.17,-.4),ax=b.clone().sub(a),n=tall?V(1,0,0):V(0,1,0),R1=tall?vw*.40:vh*.285;FP={a};
   cone.children.slice().forEach(c=>{c.geometry.dispose();cone.remove(c)});
   const sq=.26,at=(t,ph)=>{const r=mix(.3*(tall?.6:1),R1,Math.pow(t,.8)),p=a.clone().addScaledVector(ax,t);p.addScaledVector(n,Math.cos(ph)*r);tall?p.y+=Math.sin(ph)*r*sq:p.x+=Math.sin(ph)*r*sq;p.z+=Math.sin(ph)*r*.5;return p};
-  for(let i=1;i<=6;i++){const q=[];for(let j=0;j<=80;j++)q.push(at(i/6,j/80*6.2832));cone.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(q),coneM))}
+  for(let i=1;i<=6;i++){const q=[];for(let j=0;j<=80;j++)q.push(at(i/6,j/80*6.2832));cone.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(q),ringM))}
   for(const ph of[0,Math.PI]){const q=[];for(let j=0;j<=30;j++)q.push(at(j/30,ph));cone.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(q),coneM))}
   for(const p of paths){const e=b.clone().addScaledVector(n,p.k*R1*(tall?-1.05:1)),q=new THREE.CatmullRomCurve3([a.clone().addScaledVector(ax.clone().normalize(),FS),a.clone().addScaledVector(ax,.32).addScaledVector(n,p.k*R1*.1*(tall?-1:1)),a.clone().addScaledVector(ax,.68).addScaledVector(n,p.k*R1*.62*(tall?-1:1)),e]);
     p.curve=q;p.m.geometry.dispose();p.m.geometry=new THREE.TubeGeometry(q,90,tall?.009:.013,8);p.n=p.m.geometry.index.count;p.end.position.copy(e);p.halo.position.copy(e)}
@@ -180,7 +180,7 @@ function frame(ms){
   {const e=sm(.015,.27,Ts);for(const[q,d]of[[0,-1],[5,1]]){const o=words[q];o.m.position.x=d*e*o.m.scale.x*1.05;o.m.visible=Ts<.3}}
   const nv=sm(2.35,3,p)*(1-sm(3.02,3.4,p));net.visible=nv>.01;
   for(const n of nodes){const a=sm(n.i*.06,n.i*.06+.55,nv);n.dot.scale.setScalar(a*n.z+.001);n.l.material.opacity=a*.8;n.l.geometry.setFromPoints([n.c,tv.lerpVectors(n.c,n.q,a)]);const u=(t*.16+n.i*.31)%1;n.pulse.visible=a>.98&&!calm;if(n.pulse.visible){n.pulse.position.lerpVectors(n.c,n.q,n.i%2?u:1-u);n.pulse.scale.setScalar(Math.min(1,Math.min(u,1-u)*10)*n.z+.001)}place(n.s,n.dot.position,a*left,tall?9:13)}
-  const fv=sm(3.4,4,p);fut.visible=fv>.01;coneM.opacity=fv*.34;cone.children.forEach((c,q)=>c.visible=fv>q*.1);
+  const fv=sm(3.4,4,p);fut.visible=fv>.01;coneM.opacity=fv*.42;ringM.opacity=fv*.15;cone.children.forEach((c,q)=>c.visible=fv>q*.1);
   for(const q of paths){const a=sm(q.i*.1,.75+q.i*.1,fv);q.m.geometry.setDrawRange(0,Math.floor(q.n*a/48)*48);const e=sm(.85,1,a);q.end.scale.setScalar(e*(tall?.7:1)+.001);const run=(t*.2+q.i*.3)%1,ride=sm(0,.74,run),hit=sm(.72,.76,run)*(1-sm(.78,1,run));q.halo.scale.setScalar(e*(tall?.7:1)*(1+.32*hit)+.001);q.end.scale.multiplyScalar(1+.3*hit);q.pulse.visible=e>.95&&!calm;if(q.pulse.visible)q.pulse.position.copy(q.curve.getPoint(ride));q.pulse.scale.setScalar((tall?.7:1)*sm(0,.1,run)*(1-sm(.72,.78,run))+.001);place(q.s,q.end.position,e*left,tall?-42:30)}
   {const v=V(cube.position.x,cube.position.y-cube.scale.x*1.16,0),y=(1-v.clone().project(cam).y)*H/2;place(today,v,y+34<futC.getBoundingClientRect().top?sm(.7,1,fv)*left:0,0)}
   mats[0].color.copy(C0[0]).lerp(C0[2],U.dark.value);mats[1].color.copy(C0[1]).lerp(C0[3],U.dark.value);
